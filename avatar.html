@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Avatar IA | FitAI Style</title>
+  <title>Avatar | FitAI Style</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/avatar-studio.css?v=20261213c">
   <link rel="stylesheet" href="css/virtual-showroom.css?v=20261213c">
   <link rel="stylesheet" href="css/javes.css?v=20261213c">
-  <link rel="stylesheet" href="css/fitai-luxury.css?v=20261213e">
+  <link rel="stylesheet" href="css/fitai-luxury.css?v=20261213f">
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
   </script>
@@ -21,7 +21,7 @@
     <a class="logo fitai-wordmark" href="index.html" aria-label="FitAI Style"><span>FitAI</span><small>STYLE</small></a>
     <nav aria-label="Navegación principal">
       <a href="index.html">Inicio</a>
-      <a href="avatar.html" class="activo">Avatar IA</a>
+      <a href="avatar.html" class="activo">Avatar</a>
       <a href="ropa.html">Ropa</a>
       <a href="modelos.html">Modelos</a>
       <a href="precios.html">Precios</a>
@@ -44,10 +44,10 @@
         <div id="scene"></div>
         <div class="showroom-product-rail" id="showroomProductRail" aria-label="Prendas disponibles"><span class="showroom-rail-empty">Cargando colección…</span></div>
         <div class="stage-label">
-          <span>AVATAR IA</span>
+          <span>AVATAR</span>
           <strong>Tu versión digital</strong>
         </div>
-        <span id="avatarRuntimeStatus" role="status" aria-live="polite">Cargando Avatar 3D…</span>
+        <span id="avatarRuntimeStatus" role="status" aria-live="polite">Cargando tu modelo 3D…</span>
         <div class="view-tools" aria-label="Controles de vista">
           <button type="button" onclick="view('front')" aria-label="Vista frontal">Frente</button>
           <button type="button" onclick="view('side')" aria-label="Vista lateral">Perfil</button>
@@ -101,11 +101,11 @@
       </div>
     </section>
 
-    <section class="controls" aria-label="Panel de Avatar IA">
+    <section class="controls" aria-label="Panel de Avatar">
       <div class="panel-heading">
         <div>
           <span class="eyebrow">FITAI STYLE</span>
-          <h2>AVATAR IA</h2>
+          <h2>AVATAR</h2>
         </div>
        </div>
 
@@ -719,7 +719,7 @@
       if (event.target?.id === "heightNumber" && height) height.textContent = event.target.value + " cm";
     });
 
-    // Cargar la ropa real de la base de datos al entrar en Avatar IA.
+    // Cargar la ropa real de la base de datos al entrar en Avatar.
     obtenerPrendasVestuario();
   </script>
 <script>
