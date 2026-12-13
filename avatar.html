@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/fitai-redesign.css?v=20261213">
 </head>
 <body class="avatar-studio">
-<div class="showroom-announcement">FITAI STYLE · DESCUBRE TU PRÓXIMO LOOK <span>—</span> PRUEBA, COMBINA Y ENCUENTRA TU ESTILO</div>
+
   <header class="header showroom-header">
     <a class="logo fitai-wordmark" href="index.html" aria-label="FitAI Style"><span>FitAI</span><small>STYLE</small></a>
     <nav aria-label="Navegación principal">
@@ -37,18 +37,10 @@
     <section class="stage" aria-label="Vista previa del Avatar 3D">
       <div class="stage-frame">
         <div class="stage-glow"></div>
-        <div class="showroom-category-switch" role="group" aria-label="Categorías del vestidor">
-          <button type="button" class="is-active" onclick="cambiarCategoriaShowroom('tops')">TOPS</button>
-          <button type="button" onclick="cambiarCategoriaShowroom('outerwear')">OUTERWEAR</button>
-          <button type="button" onclick="cambiarCategoriaShowroom('pants')">PANTALONES</button>
-          <button type="button" onclick="cambiarCategoriaShowroom('accessories')">ACCESORIOS</button>
-        </div>
+
         <div id="scene"></div>
         <div class="showroom-product-rail" id="showroomProductRail" aria-label="Prendas disponibles"><span class="showroom-rail-empty">Cargando colección…</span></div>
-        <div class="stage-label">
-          <span>AVATAR</span>
-          <strong>Tu versión digital</strong>
-        </div>
+        <div class="stage-label"><span>VESTIDOR DIGITAL</span><strong>Prueba tu combinación</strong></div>
         <span id="avatarRuntimeStatus" role="status" aria-live="polite">Cargando tu modelo 3D…</span>
         <div class="view-tools" aria-label="Controles de vista">
           <button type="button" onclick="view('front')" aria-label="Vista frontal">Frente</button>
@@ -61,13 +53,13 @@
           <div class="detail-card-head">
             <div>
               <span>VESTIDOR FITAI</span>
-              <strong>PRENDA SELECCIONADA</strong>
+              <strong>PRENDA ACTUAL</strong>
             </div>
             <span class="verified" id="clothingOwnershipBadge" title="Estado de la prenda">✓</span>
           </div>
 
           <div class="clothing-preview" id="clothingPreview" aria-label="Vista previa de la prenda">
-            <div class="clothing-empty" id="clothingEmpty">Selecciona una categoría del vestuario.</div>
+            <div class="clothing-empty" id="clothingEmpty">Elige una categoría para comenzar.</div>
           </div>
 
           <div class="clothing-options" id="clothingOptions" aria-label="Prendas disponibles en esta categoría"></div>
@@ -75,8 +67,8 @@
           <div class="clothing-info">
             <div class="clothing-title-row">
               <div>
-                <span class="product-kicker" id="clothingCategoryLabel">VESTUARIO</span>
-                <h3 id="clothingName">Sin prenda seleccionada</h3>
+                <span class="product-kicker" id="clothingCategoryLabel">ELIGE UNA CATEGORÍA</span>
+                <h3 id="clothingName">Elige una prenda</h3>
               </div>
               <strong class="product-price" id="clothingPrice"></strong>
             </div>
@@ -107,7 +99,7 @@
       <div class="panel-heading">
         <div>
           <span class="eyebrow">FITAI STYLE</span>
-          <h2>AVATAR</h2>
+          <h2>Personaliza tu look</h2>
         </div>
        </div>
 
@@ -219,8 +211,8 @@
           </div>
         </div>
 
-        <div class="wardrobe-rail collapsed" id="wardrobeRail" aria-label="Vestuario del avatar">
-          <button class="wardrobe-toggle" id="wardrobeToggle" type="button" aria-expanded="false" aria-controls="wardrobeCategories">
+        <div class="wardrobe-rail" id="wardrobeRail" aria-label="Vestuario del avatar">
+          <button class="wardrobe-toggle" id="wardrobeToggle" type="button" aria-expanded="true" aria-controls="wardrobeCategories">
             <span class="wardrobe-toggle-icon">♧</span>
             <span class="wardrobe-title">VESTUARIO</span>
             <span class="wardrobe-toggle-chevron">›</span>
@@ -346,7 +338,7 @@
       ].filter(Boolean).join(" ").toLowerCase()
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-      if (/(camisa|camiseta|blusa|top|polo|chaqueta|buzo|sudadera|hoodie|jacket)/.test(texto)) return "shirts";
+      if (/(camisa|camiseta|blusa|top|polo|chaqueta|buzo|sudadera|hoodie|jacket|abrigo|bomber|parka)/.test(texto)) return "shirts";
       if (/(pantalon|jean|jogger|short|falda|bermuda|legging|cargo)/.test(texto)) return "pants";
       if (/(accesorio|gorra|gafas|cinturon|reloj|collar|pulsera|bolso|mochila|corbata|bufanda|cadena)/.test(texto)) return "accessories";
       return "shirts";
@@ -427,7 +419,9 @@
       categoriaActual = categoria;
 
       document.querySelectorAll(".wardrobe-category").forEach(item => {
-        item.classList.toggle("selected", item.dataset.clothing === categoria);
+        const active = item.dataset.clothing === categoria;
+        item.classList.toggle("selected", active);
+        item.setAttribute("aria-pressed", String(active));
       });
 
       const coincide = prenda => {
@@ -521,7 +515,8 @@
 
       const propia = Boolean(prenda.es_propia);
       const imagen = apiAssetUrl(prenda.url_imagen);
-      window.dispatchEvent(new CustomEvent("fitai:try-on", { detail: { category: categoriaActual, textureUrl: imagen || null } }));
+      const categoriaMotor = categoriaActual === "pants" ? "pants" : categoriaActual === "accessories" ? "accessories" : "shirts";
+      window.dispatchEvent(new CustomEvent("fitai:try-on", { detail: { category: categoriaMotor, textureUrl: imagen || null } }));
 
       name.textContent = prenda.nombre;
       category.textContent = String(prenda.categoria || "VESTUARIO").toUpperCase();
@@ -723,6 +718,7 @@
 
     // Cargar la ropa real de la base de datos al entrar en Avatar.
     obtenerPrendasVestuario();
+    mostrarCategoriaVestuario("tops");
   </script>
 <script>
   // ============================================================
