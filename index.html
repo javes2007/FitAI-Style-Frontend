@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FitAI Style: consultor de imagen con IA, avatar personalizado y recomendaciones de vestimenta.">
-  <title>FitAI Style | Consultor de Imagen IA</title>
+  <meta name="description" content="FitAI Style: consultor de imagen, avatar personalizado y recomendaciones de vestimenta.">
+  <title>FitAI Style | Consultor de imagen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/javes.css">
   <link rel="stylesheet" href="css/inicio-refinado.css">
   <link rel="stylesheet" href="css/paleta-azul.css?v=20261213c">
-  <link rel="stylesheet" href="css/fitai-luxury.css?v=20261213d">
+  <link rel="stylesheet" href="css/fitai-luxury.css?v=20261213f">
   <script type="importmap">
     {
       "imports": {
@@ -26,7 +26,7 @@
 <header class="header">
   <a class="logo fitai-wordmark" href="index.html" aria-label="FitAI Style"><span>FitAI</span><small>STYLE</small></a>
   <nav aria-label="Navegación principal">
-    <a href="index.html" class="activo">Inicio</a><a href="avatar.html">Avatar IA</a><a href="ropa.html">Ropa</a><a href="modelos.html">Modelos</a><a href="precios.html">Precios</a><a href="contactos.html">Contacto</a>
+    <a href="index.html" class="activo">Inicio</a><a href="avatar.html">Avatar</a><a href="ropa.html">Ropa</a><a href="modelos.html">Modelos</a><a href="precios.html">Precios</a><a href="contactos.html">Contacto</a>
   </nav>
   <button class="btn-login" type="button" onclick="abrirLogin()"><span data-auth-user>Empezar</span></button>
 </header>
@@ -34,8 +34,8 @@
 <main>
   <section class="hero hero-v2">
     <div class="hero-text">
-      <span class="eyebrow">✦ Personal stylist con IA</span>
-      <h1>Vístete mejor.<br><em>Decide con IA.</em></h1>
+      <span class="eyebrow">✦ Estilismo personal</span>
+      <h1>Vístete mejor.<br><em>Decide tu estilo.</em></h1>
       <p>Sube una foto de tu rostro y descubre qué colores armonizan con tu tono de piel.</p>
       <div class="hero-actions"><a class="hero-btn" href="#consultor">Consultar mi estilo <span>→</span></a><a class="hero-btn hero-btn-secondary" href="avatar.html">Crear mi avatar</a></div>
       <div class="hero-trust"><span>✓ Análisis visual</span><span>✓ Recomendaciones prácticas</span><span>✓ Perfil personalizable</span></div>
@@ -50,7 +50,7 @@
     <div class="consultor-grid">
       <form class="consultor-form" id="consultorForm" onsubmit="event.preventDefault(); consultarImagenIA();">
         <div class="upload-drop" id="consultorDrop"><input id="consultorArchivo" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Selecciona una foto de tu rostro" title="Selecciona una foto de tu rostro"><div class="upload-icon">↑</div><strong>Sube una foto de tu rostro</strong><span>Buena luz, sin filtros · JPG, PNG o WEBP · máximo 16 MB</span><button type="button" onclick="document.getElementById('consultorArchivo').click()">Elegir foto</button><div id="consultorPreview" class="consultor-preview" hidden><img id="consultorPreviewImg" alt="Vista previa de la foto seleccionada"><button type="button" onclick="limpiarConsultor()">Cambiar foto</button></div></div>
-        <div class="colorimetria-info"><span aria-hidden="true">◉</span><div><strong>Análisis de colorimetría personal</strong><p>La IA se enfocará en el tono y subtono visible de tu piel para crear una paleta con muestras de color y códigos HEX. No analizará tu ropa ni tus accesorios.</p></div></div>
+        <div class="colorimetria-info"><span aria-hidden="true">◉</span><div><strong>Análisis de colorimetría personal</strong><p>El análisis se enfocará en el tono y subtono visible de tu piel para crear una paleta con muestras de color y códigos HEX. No analizará tu ropa ni tus accesorios.</p></div></div>
         <button class="ai-primary-btn" type="submit" id="consultorBtn"><span>Descubrir mi paleta de piel</span><span>✦</span></button>
         <p class="privacy-note">🔒 La foto se procesa al solicitar el análisis de colorimetría.</p>
       </form>
@@ -60,7 +60,7 @@
     </div>
   </section>
 
-  <section class="process-section"><div class="section-heading"><span class="eyebrow">02 · Cómo funciona</span><h2>De una foto a una decisión</h2></div><div class="process-grid"><article class="process-step"><strong>01</strong><h3>Captura</h3><p>Sube una foto clara o usa la cámara.</p></article><article class="process-step"><strong>02</strong><h3>Contexto</h3><p>Usa una foto frontal con luz natural y sin filtros.</p></article><article class="process-step"><strong>03</strong><h3>Análisis IA</h3><p>FitAI estima tu tono y subtono de piel y crea una paleta cromática.</p></article><article class="process-step"><strong>04</strong><h3>Recomendación</h3><p>Descubre colores recomendados con muestras y códigos HEX.</p></article></div></section>
+  <section class="process-section"><div class="section-heading"><span class="eyebrow">02 · Cómo funciona</span><h2>De una foto a una decisión</h2></div><div class="process-grid"><article class="process-step"><strong>01</strong><h3>Captura</h3><p>Sube una foto clara o usa la cámara.</p></article><article class="process-step"><strong>02</strong><h3>Contexto</h3><p>Usa una foto frontal con luz natural y sin filtros.</p></article><article class="process-step"><strong>03</strong><h3>Análisis personalizado</h3><p>FitAI estima tu tono y subtono de piel y crea una paleta cromática.</p></article><article class="process-step"><strong>04</strong><h3>Recomendación</h3><p>Descubre colores recomendados con muestras y códigos HEX.</p></article></div></section>
 
   <section class="avatar-builder-section" id="avatarStudio"><div class="section-heading"><span class="eyebrow">03 · Avatar personalizado</span><h2>Construye tu versión digital</h2><p>Ajusta tus proporciones, rota el modelo y personaliza tu versión digital.</p></div><div class="avatar-builder">
     <form class="measurement-panel" onsubmit="return false;">
@@ -81,7 +81,7 @@
     <div class="avatar-viewport"><div id="scene" aria-label="Avatar 3D editable"></div><div class="avatar-note"><strong>Arrastra para rotar · rueda para zoom</strong><span>Vista 3D interactiva en tiempo real.</span></div></div>
   </div></section>
 
-  <section class="features"><article class="feature"><span class="feature-number">A</span><h3>IA enfocada en moda</h3><p>Ideas de outfits según tu ocasión, clima y estilo.</p></article><article class="feature"><span class="feature-number">B</span><h3>Perfil personalizado</h3><p>Tu perfil y preferencias, listos para tu próxima visita.</p></article><article class="feature"><span class="feature-number">C</span><h3>Google + Facebook</h3><p>Accede a tu cuenta y conserva tu experiencia personalizada.</p></article></section>
+  <section class="features"><article class="feature"><span class="feature-number">A</span><h3>Estilo enfocado en moda</h3><p>Ideas de outfits según tu ocasión, clima y estilo.</p></article><article class="feature"><span class="feature-number">B</span><h3>Perfil personalizado</h3><p>Tu perfil y preferencias, listos para tu próxima visita.</p></article><article class="feature"><span class="feature-number">C</span><h3>Google + Facebook</h3><p>Accede a tu cuenta y conserva tu experiencia personalizada.</p></article></section>
 </main>
 <div class="login-container" id="loginContainer"
      role="dialog"
