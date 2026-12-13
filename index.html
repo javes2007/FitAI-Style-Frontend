@@ -48,7 +48,7 @@
   </section>
 
   <section class="consultor-section" id="consultor">
-    <div class="section-heading center-heading"><span class="eyebrow">01 · Consultor de imagen</span><h2>Descubre tu paleta de piel, en una foto</h2><p>Sube una foto de tu rostro y recibe una paleta de colores basada en tu tono y subtono de piel.</p></div>
+    <div class="section-heading center-heading"><span class="eyebrow">Consultor de imagen</span><h2>Descubre tu paleta de piel, en una foto</h2><p>Sube una foto de tu rostro y recibe una paleta de colores basada en tu tono y subtono de piel.</p></div>
     <div class="consultor-grid">
       <form class="consultor-form" id="consultorForm" onsubmit="event.preventDefault(); consultarImagenIA();">
         <div class="upload-drop" id="consultorDrop"><input id="consultorArchivo" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Selecciona una foto de tu rostro" title="Selecciona una foto de tu rostro"><div class="upload-icon">↑</div><strong>Sube una foto de tu rostro</strong><span>Buena luz, sin filtros · JPG, PNG o WEBP · máximo 16 MB</span><button type="button" onclick="document.getElementById('consultorArchivo').click()">Elegir foto</button><div id="consultorPreview" class="consultor-preview" hidden><img id="consultorPreviewImg" alt="Vista previa de la foto seleccionada"><button type="button" onclick="limpiarConsultor()">Cambiar foto</button></div></div>
@@ -62,11 +62,11 @@
     </div>
   </section>
 
-  <section class="process-section"><div class="section-heading"><span class="eyebrow">02 · Cómo funciona</span><h2>De una foto a una decisión</h2></div><div class="process-grid"><article class="process-step"><strong>01</strong><h3>Captura</h3><p>Sube una foto clara o usa la cámara.</p></article><article class="process-step"><strong>02</strong><h3>Contexto</h3><p>Usa una foto frontal con luz natural y sin filtros.</p></article><article class="process-step"><strong>03</strong><h3>Análisis personalizado</h3><p>FitAI estima tu tono y subtono de piel y crea una paleta cromática.</p></article><article class="process-step"><strong>04</strong><h3>Recomendación</h3><p>Descubre colores recomendados con muestras y códigos HEX.</p></article></div></section>
+  <section class="process-section"><div class="section-heading"><span class="eyebrow">Cómo funciona</span><h2>De una foto a una decisión</h2></div><div class="process-grid"><article class="process-step"><h3>Captura</h3><p>Sube una foto clara o usa la cámara.</p></article><article class="process-step"><h3>Contexto</h3><p>Usa una foto frontal con luz natural y sin filtros.</p></article><article class="process-step"><h3>Análisis personalizado</h3><p>FitAI estima tu tono y subtono de piel y crea una paleta cromática.</p></article><article class="process-step"><h3>Recomendación</h3><p>Descubre colores recomendados con muestras y códigos HEX.</p></article></div></section>
 
   <section class="avatar-builder-section digital-builder" id="avatarStudio">
     <div class="section-heading builder-heading">
-      <span class="eyebrow">03 · AVATAR DIGITAL</span>
+      <span class="eyebrow">AVATAR DIGITAL</span>
       <h2>Construye tu versión digital</h2>
       <p>Define los rasgos de tu avatar y observa los cambios en el modelo 3D.</p>
     </div>
@@ -77,14 +77,14 @@
           <span class="builder-unit">Medidas y rasgos</span>
         </div>
         <div class="measurement-group">
-          <div class="measurement-group-title"><span>01</span><strong>Datos generales</strong></div>
+          <div class="measurement-group-title"><strong>Datos generales</strong></div>
           <div class="measurement-fields">
             <label class="measure-card" for="age"><span class="measure-label">Edad</span><span class="measure-value"><output id="ageV">25</output><small>años</small></span><input id="age" type="range" min="0" max="100" value="25"><input class="measure-number" id="ageNumber" type="number" min="0" max="100" value="25" aria-label="Edad en años"></label>
             <label class="measure-card" for="height"><span class="measure-label">Altura</span><span class="measure-value"><output id="heightV">168</output><small>cm</small></span><input id="height" type="range" min="145" max="200" value="168"><input class="measure-number" id="heightNumber" type="number" min="145" max="200" value="168" aria-label="Altura en centímetros"></label>
           </div>
         </div>
         <div class="measurement-group">
-          <div class="measurement-group-title"><span>02</span><strong>Proporciones corporales</strong></div>
+          <div class="measurement-group-title"><strong>Proporciones corporales</strong></div>
           <div class="measurement-fields">
             <label class="measure-card" for="shoulder"><span class="measure-label">Hombros</span><span class="measure-value"><output id="shoulderV">50</output><small>proporción</small></span><input id="shoulder" type="range" min="30" max="75" value="50"></label>
             <label class="measure-card" for="waist"><span class="measure-label">Cintura</span><span class="measure-value"><output id="waistV">50</output><small>proporción</small></span><input id="waist" type="range" min="30" max="70" value="50"></label>
@@ -92,7 +92,7 @@
           </div>
         </div>
         <div class="measurement-group">
-          <div class="measurement-group-title"><span>03</span><strong>Rasgos del rostro</strong></div>
+          <div class="measurement-group-title"><strong>Rasgos del rostro</strong></div>
           <div class="measurement-fields">
             <label class="measure-card" for="face"><span class="measure-label">Forma del rostro</span><span class="measure-value"><output id="faceV">50</output><small>proporción</small></span><input id="face" type="range" min="30" max="70" value="50"></label>
             <label class="measure-card" for="eyes"><span class="measure-label">Tamaño de ojos</span><span class="measure-value"><output id="eyesV">50</output><small>proporción</small></span><input id="eyes" type="range" min="30" max="70" value="50"></label>
