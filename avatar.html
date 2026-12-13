@@ -154,8 +154,11 @@
               <div class="accordion-panel">
                 <div class="panel-label">Crear avatar desde una foto</div>
                 <p class="upload-hint">Foto frontal, cuerpo completo y buena luz para mejorar el ajuste.</p>
-                <label class="upload" for="photoInput">📷 Analizar mi foto<input id="photoInput" type="file" accept="image/*" hidden></label>
-                <img id="photo" class="photo" alt="Foto seleccionada">
+                <label class="upload" for="photoInput">
+                  <span class="upload-placeholder"><strong>＋</strong><b>Sube una foto de tu rostro</b><small>JPG, PNG o WEBP · Foto frontal</small></span>
+                  <img id="photo" class="photo" alt="Vista previa de tu rostro">
+                  <input id="photoInput" type="file" accept="image/*" hidden>
+                </label>
                 <p id="photoStatus" class="photo-status"></p>
               </div>
             </section>
@@ -234,19 +237,7 @@
         </article>
       </div>
 
-      <div class="recommendations">
-        <div class="recommendations-head">
-          <strong>TE PUEDE GUSTAR</strong>
-          <span>Explorar estilos</span>
-        </div>
-        <div class="recommendation-grid">
-          <button type="button" class="clothing-recommendation shirt-card"><span>CAMISA</span><b>AZUL</b></button>
-          <button type="button" class="clothing-recommendation jacket-card"><span>CHAQUETA</span><b>URBANA</b></button>
-          <button type="button" class="clothing-recommendation hoodie-card"><span>BUZO</span><b>GRIS</b></button>
-          <button type="button" class="clothing-recommendation overshirt-card"><span>CAMISA</span><b>BEIGE</b></button>
-        </div>
-      </div>
-    </section>
+   </section>
   </main>
 
   <div class="fitai-bag-overlay" id="fitaiBagOverlay" hidden></div>

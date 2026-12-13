@@ -1556,6 +1556,8 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/
             img.style.display =
                 "block";
 
+            document.querySelector(".upload")?.classList.add("has-photo");
+
             // Estado: analizando
             const status =
                 document.getElementById(
