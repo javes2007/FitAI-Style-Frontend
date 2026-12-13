@@ -1208,3 +1208,117 @@ body.avatar-studio[data-aesthetic="minimal"] .stage-glow{
     scroll-behavior:auto !important;
   }
 }
+
+
+/* Limpieza visual: sin fotografías decorativas ni miniaturas de catálogo. */
+body.avatar-studio .recommendations{display:none!important}
+body.avatar-studio .clothing-option img,
+body.avatar-studio .clothing-image,
+body.avatar-studio .fitai-bag-item img{display:none!important}
+body.avatar-studio .clothing-option-fallback{display:grid!important}
+body.avatar-studio .clothing-preview{
+  background:#f4f7fa!important;
+  border:1px solid #d4dee8!important;
+}
+body.avatar-studio .clothing-image-fallback{display:grid!important}
+
+/* Contraste y jerarquía tipográfica. */
+body.avatar-studio .controls,
+body.avatar-studio .category-rail,
+body.avatar-studio .wardrobe-rail,
+body.avatar-studio .detail-card{color:#142b40}
+body.avatar-studio .accordion-trigger,
+body.avatar-studio .edit-toggle,
+body.avatar-studio .wardrobe-toggle,
+body.avatar-studio .wardrobe-category{color:#233f57!important}
+body.avatar-studio .accordion-trigger em,
+body.avatar-studio .wardrobe-category strong,
+body.avatar-studio .detail-card-head strong,
+body.avatar-studio .clothing-title-row h3{color:#102a43!important}
+body.avatar-studio .accordion-panel,
+body.avatar-studio .upload-hint,
+body.avatar-studio .product-copy,
+body.avatar-studio .wardrobe-category small,
+body.avatar-studio .photo-status{color:#425b70}
+body.avatar-studio .panel-heading h2{color:#0b2238!important}
+body.avatar-studio .eyebrow,
+body.avatar-studio .product-kicker{color:#126fa8!important}
+body.avatar-studio .chip{color:#29465e!important}
+body.avatar-studio .chip.active,
+body.avatar-studio .chip:hover{color:#102a43!important}
+
+/* El cuadro de carga contiene también la vista previa de la fotografía. */
+body.avatar-studio .upload{
+  position:relative;
+  display:flex;
+  width:100%;
+  min-height:190px;
+  padding:18px;
+  overflow:hidden;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1.5px dashed #6f91aa;
+  border-radius:14px;
+  background:linear-gradient(145deg,#f8fbfd,#eaf2f7);
+  color:#163b57;
+  text-align:center;
+}
+body.avatar-studio .upload:hover{
+  border-color:#1678b7;
+  background:#edf6fb;
+}
+body.avatar-studio .upload-placeholder{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  pointer-events:none;
+}
+body.avatar-studio .upload-placeholder strong{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:#dcecf6;
+  color:#126fa8;
+  font-size:28px;
+  line-height:1;
+}
+body.avatar-studio .upload-placeholder b{font-size:12px;color:#102a43}
+body.avatar-studio .upload-placeholder small{font-size:10px;color:#526b80}
+body.avatar-studio .photo{
+  display:none;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-height:none;
+  margin:0;
+  border:0;
+  border-radius:inherit;
+  object-fit:contain;
+  background:#e8eef3;
+}
+body.avatar-studio .upload.has-photo{
+  border-style:solid;
+  border-color:#2787c7;
+  background:#e8eef3;
+  padding:0;
+}
+body.avatar-studio .upload.has-photo .upload-placeholder{display:none}
+body.avatar-studio .upload.has-photo .photo{display:block}
+body.avatar-studio .photo-status{
+  min-height:18px;
+  color:#334e64!important;
+  font-size:11px;
+  line-height:1.45;
+}
+body.avatar-studio .photo-status.is-loading{color:#126fa8!important}
+body.avatar-studio .photo-status.is-success{color:#176b49!important}
+body.avatar-studio .photo-status.is-error{color:#a52d36!important}
+@media(max-width:860px){
+  body.avatar-studio .upload{min-height:210px}
+}
