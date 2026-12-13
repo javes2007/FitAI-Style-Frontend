@@ -483,6 +483,23 @@
           : '<div class="clothing-options-empty">No hay prendas en esta categoría.</div>';
       }
 
+      const showroomRail = document.getElementById("showroomProductRail");
+      if (showroomRail && options) {
+        showroomRail.innerHTML = "";
+        if (prendasActuales.length) {
+          [...options.querySelectorAll(".clothing-option")].forEach(option => {
+            const card = option.cloneNode(true);
+            card.addEventListener("click", () => {
+              const index = Number(card.dataset.clothingIndex);
+              if (Number.isInteger(index) && prendasActuales[index]) renderPrendaSeleccionada(prendasActuales[index]);
+            });
+            showroomRail.appendChild(card);
+          });
+        } else {
+          showroomRail.innerHTML = '<span class="showroom-rail-empty">No hay prendas en esta colección todavía.</span>';
+        }
+      }
+
       if (!prenda) {
         window.dispatchEvent(new CustomEvent("fitai:try-on", { detail: { clear: true } }));
         name.textContent = "Sin prenda disponible";
