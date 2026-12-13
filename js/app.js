@@ -488,7 +488,7 @@ function prepararConsultorArchivo(file){
     consultorPreviewUrl = URL.createObjectURL(file);
     if(img) img.src=consultorPreviewUrl;
     if(preview) preview.hidden=false;
-    if(drop) drop.hidden=true;
+    if(drop){ drop.hidden=false; drop.classList.add("has-preview"); }
 }
 
 function limpiarConsultor(){
@@ -499,7 +499,7 @@ function limpiarConsultor(){
     const drop=document.getElementById("consultorDrop");
     if(input) input.value="";
     if(preview) preview.hidden=true;
-    if(drop) drop.hidden=false;
+    if(drop){ drop.hidden=false; drop.classList.remove("has-preview"); }
 }
 
 async function consultarImagenIA(){
