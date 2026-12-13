@@ -260,6 +260,7 @@
       <div><span class="bag-eyebrow">FITAI STYLE · VESTIDOR</span><h2 id="fitaiBagTitle">Tu bolsa</h2><p id="fitaiBagSubtitle">Tus prendas seleccionadas aparecerán aquí.</p></div>
       <button class="fitai-bag-close" id="fitaiBagClose" type="button" aria-label="Cerrar bolsa">×</button>
     </div>
+    <div class="fitai-shipping-progress"><span>Tu selección de estilo</span><div><i id="fitaiBagProgress"></i></div><small>Combina prendas y completa tu look.</small></div>
     <div class="fitai-bag-items" id="fitaiBagItems"><div class="fitai-bag-empty"><span>▱</span><strong>Tu bolsa está esperando</strong><p>Explora el vestidor y añade las prendas que te gusten.</p></div></div>
     <div class="fitai-bag-foot"><div class="bag-total-row"><span>Artículos añadidos en esta sesión</span><strong id="fitaiBagTotal">0</strong></div><button type="button" class="bag-continue" id="fitaiBagContinue">SEGUIR EXPLORANDO <span>→</span></button><small>La compra se gestiona desde el servicio de FitAI.</small></div>
   </aside>
@@ -301,7 +302,7 @@
     let misPrendas = [];
     let prendasActuales = [];
     let prendaSeleccionada = null;
-    let categoriaActual = null;
+    let categoriaActual = "tops";
 
     function escaparHTMLAvatar(value) {
       return String(value ?? "").replace(/[&<>'"]/g, ch => ({
