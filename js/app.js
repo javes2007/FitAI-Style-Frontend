@@ -296,6 +296,34 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     });
 });
 
+function cambiarModoAuth(modo){
+    const registro = modo === "register";
+    const form = document.getElementById("loginForm");
+    const nombre = document.getElementById("registerName");
+    const nombreWrap = document.getElementById("registerNameField");
+    const loginTab = document.getElementById("authLoginTab");
+    const registerTab = document.getElementById("authRegisterTab");
+    const titulo = document.getElementById("login-title");
+    const texto = document.querySelector(".login-heading p");
+    const submit = document.getElementById("authSubmitLabel");
+    const hint = document.getElementById("authModeHint");
+    const forgot = document.querySelector(".forgot-link");
+    if (!form) return;
+    form.dataset.authMode = registro ? "register" : "login";
+    if (nombreWrap) nombreWrap.hidden = !registro;
+    if (nombre) nombre.required = registro;
+    if (loginTab) loginTab.setAttribute("aria-pressed", String(!registro));
+    if (registerTab) registerTab.setAttribute("aria-pressed", String(registro));
+    if (titulo) titulo.textContent = registro ? "Crea tu espacio" : "Tu estilo empieza aquí";
+    if (texto) texto.textContent = registro ? "Un perfil para guardar tus looks, medidas y avatar." : "Entra a tu espacio personal y continúa creando tu identidad visual.";
+    if (submit) submit.textContent = registro ? "Crear mi cuenta" : "Continuar";
+    if (hint) hint.textContent = registro ? "Al crear tu cuenta podrás guardar tu perfil y tus recomendaciones." : "Accede para guardar tu perfil, tus looks y tu avatar.";
+    if (forgot) forgot.hidden = registro;
+    const password = document.getElementById("password");
+    if (password) password.autocomplete = registro ? "new-password" : "current-password";
+    const message = document.getElementById("loginMessage");
+    if (message) { message.textContent = ""; message.className = "form-message"; }
+}
 function abrirLogin(){
     const login = document.getElementById("loginContainer");
     if (login) { login.style.display = "flex"; login.classList.add("open"); document.body.classList.add("modal-open"); }
@@ -336,16 +364,18 @@ function validarCredenciales(correo,password){
 }
 async function registrar(){
     const correo=document.getElementById("correo")?.value.trim(),password=document.getElementById("password")?.value||"";
+    const nombre=document.getElementById("registerName")?.value.trim() || correo.split("@")[0];
     const error=validarCredenciales(correo,password); if(error){mostrarLoginMensaje(error);return;}
+    if(nombre.length<2){mostrarLoginMensaje("Escribe tu nombre para crear la cuenta.");return;}
     const submit=document.querySelector(".login-submit"); if(submit)submit.disabled=true;
     mostrarLoginMensaje("Creando tu cuenta...","success");
     try{
         if(window.firebaseConfigured && typeof window.registrarFirebase === "function"){
-            await window.registrarFirebase(correo.split("@")[0], correo, password);
+            await window.registrarFirebase(nombre, correo, password);
             mostrarLoginMensaje("Cuenta creada correctamente.","success");
             return;
         }
-        const response=await fetchConTimeout(`${API_URL}/register`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombre:correo.split("@")[0],email:correo,contrasena:password})});
+        const response=await fetchConTimeout(`${API_URL}/register`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombre,email:correo,contrasena:password})});
         const data=await response.json().catch(()=>({}));
         if(!response.ok)throw new Error(data.error||"No se pudo crear la cuenta.");
         if(data.usuario)localStorage.setItem("fitai_usuario",JSON.stringify(data.usuario));
