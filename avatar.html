@@ -451,6 +451,7 @@
       }
 
       if (!prenda) {
+        window.dispatchEvent(new CustomEvent("fitai:try-on", { detail: { clear: true } }));
         name.textContent = "Sin prenda disponible";
         category.textContent = categoriaActual === "pants" ? "PANTALÓN" :
           categoriaActual === "accessories" ? "ACCESORIOS" : "CAMISAS";
@@ -468,6 +469,7 @@
 
       const propia = Boolean(prenda.es_propia);
       const imagen = apiAssetUrl(prenda.url_imagen);
+      window.dispatchEvent(new CustomEvent("fitai:try-on", { detail: { category: categoriaActual, textureUrl: imagen || null } }));
 
       name.textContent = prenda.nombre;
       category.textContent = String(prenda.categoria || "VESTUARIO").toUpperCase();
