@@ -34,6 +34,12 @@
     <section class="stage" aria-label="Vista previa del Avatar 3D">
       <div class="stage-frame">
         <div class="stage-glow"></div>
+        <div class="showroom-category-switch" role="group" aria-label="Categorías del vestidor">
+          <button type="button" class="is-active" onclick="cambiarCategoriaShowroom('tops')">TOPS</button>
+          <button type="button" onclick="cambiarCategoriaShowroom('outerwear')">OUTERWEAR</button>
+          <button type="button" onclick="cambiarCategoriaShowroom('pants')">PANTALONES</button>
+          <button type="button" onclick="cambiarCategoriaShowroom('accessories')">ACCESORIOS</button>
+        </div>
         <div id="scene"></div>
         <div class="stage-label">
           <span>AVATAR IA</span>
@@ -174,9 +180,13 @@
           </button>
 
           <div class="wardrobe-categories" id="wardrobeCategories">
-            <button type="button" class="wardrobe-category" data-clothing="shirts">
+            <button type="button" class="wardrobe-category" data-clothing="tops">
               <span class="wardrobe-icon">👕</span>
-              <span><strong>CAMISAS</strong><small>Parte superior</small></span>
+              <span><strong>TOPS</strong><small>Parte superior</small></span>
+            </button>
+            <button type="button" class="wardrobe-category" data-clothing="outerwear">
+              <span class="wardrobe-icon">▱</span>
+              <span><strong>OUTERWEAR</strong><small>Chaquetas y abrigos</small></span>
               <span class="wardrobe-arrow">›</span>
             </button>
             <button type="button" class="wardrobe-category" data-clothing="pants">
@@ -394,6 +404,20 @@
       if (categoriaActual) mostrarCategoriaVestuario(categoriaActual);
     }
 
+    function esPrendaAbrigo(prenda) {
+      const texto = [prenda?.categoria, prenda?.nombre, prenda?.nombre_prenda, prenda?.tipo]
+        .filter(Boolean).join(" ").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+      return /(chaqueta|abrigo|bomber|sobrecamisa|parka|coat|jacket|outerwear|cazadora|gabardina)/.test(texto);
+    }
+
+    function cambiarCategoriaShowroom(categoria) {
+      mostrarCategoriaVestuario(categoria);
+      document.querySelectorAll(".showroom-category-switch button").forEach(button => {
+        button.classList.toggle("is-active", button.textContent.trim().toLowerCase() ===
+          ({tops:"tops",outerwear:"outerwear",pants:"pantalones",accessories:"accesorios"}[categoria]));
+      });
+    }
+
     function mostrarCategoriaVestuario(categoria) {
       categoriaActual = categoria;
 
@@ -401,11 +425,25 @@
         item.classList.toggle("selected", item.dataset.clothing === categoria);
       });
 
-      const propias = misPrendas.filter(prenda => categoriaPrenda(prenda) === categoria);
-      const catalogo = catalogoRopa.filter(prenda => categoriaPrenda(prenda) === categoria);
+      const coincide = prenda => {
+        const tipo = categoriaPrenda(prenda);
+        if (categoria === "tops") return tipo === "shirts" && !esPrendaAbrigo(prenda);
+        if (categoria === "outerwear") return tipo === "shirts" && esPrendaAbrigo(prenda);
+        return tipo === categoria;
+      };
+      const propias = misPrendas.filter(coincide);
+      const catalogo = catalogoRopa.filter(coincide);
       prendasActuales = [...propias, ...catalogo];
 
       renderPrendaSeleccionada(prendasActuales[0] || null);
+      document.querySelectorAll(".showroom-category-switch button").forEach(button => {
+        const key = button.textContent.trim().toLowerCase();
+        button.classList.toggle("is-active",
+          (categoria === "tops" && key === "tops") ||
+          (categoria === "outerwear" && key === "outerwear") ||
+          (categoria === "pants" && key === "pantalones") ||
+          (categoria === "accessories" && key === "accesorios"));
+      });
     }
 
     function renderPrendaSeleccionada(prenda) {
