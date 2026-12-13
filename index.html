@@ -20,6 +20,7 @@
       }
     }
   </script>
+  <link rel="stylesheet" href="css/fitai-editorial.css">
 </head>
 <body>
 <header class="header">
@@ -106,10 +107,12 @@
         </div>
         <div class="login-heading">
             <span class="login-kicker">TU CUENTA</span>
-            <h2 id="login-title">Bienvenido</h2>
-            <p>Inicia sesión para guardar tus preferencias, avatar y recomendaciones.</p>
+            <h2 id="login-title">Tu estilo empieza aquí</h2>
+            <p>Entra a tu espacio personal y continúa creando tu identidad visual.</p>
         </div>
-        <form id="loginForm" onsubmit="event.preventDefault(); login();">
+        <div class="auth-mode-switch" role="group" aria-label="Tipo de acceso"><button type="button" id="authLoginTab" aria-pressed="true" onclick="cambiarModoAuth('login')">Iniciar sesión</button><button type="button" id="authRegisterTab" aria-pressed="false" onclick="cambiarModoAuth('register')">Crear cuenta</button></div>
+        <form id="loginForm" data-auth-mode="login" onsubmit="event.preventDefault(); this.dataset.authMode === 'register' ? registrar() : login();">
+            <div id="registerNameField" hidden><label class="field-label" for="registerName">Nombre</label><div class="input-wrap"><span class="input-icon" aria-hidden="true">♙</span><input type="text" id="registerName" autocomplete="name" placeholder="Tu nombre"></div></div>
             <label class="field-label" for="correo">Correo electrónico</label>
             <div class="input-wrap">
                 <span class="input-icon" aria-hidden="true">✉</span>
@@ -126,14 +129,14 @@
                 <button type="button" class="forgot-link" onclick="mostrarRecuperacion()">¿Olvidaste tu contraseña?</button>
             </div>
             <div id="loginMessage" class="form-message" role="alert" aria-live="polite"></div>
-            <button class="login-submit" type="submit"><span>Iniciar sesión</span><span aria-hidden="true">→</span></button>
+            <button class="login-submit" type="submit"><span id="authSubmitLabel">Continuar</span><span aria-hidden="true">→</span></button>
         </form>
         <div class="separador"><span>o continúa con</span></div>
         <div class="social-login-grid">
             <button class="google-login" type="button" onclick="loginGoogle()"><span class="google-mark">G</span>Continuar con Google</button>
             <button class="facebook-login" type="button" onclick="loginFacebook()"><span class="facebook-mark">f</span>Continuar con Facebook</button>
         </div>
-        <p class="login-register">¿Aún no tienes cuenta? <button type="button" onclick="registrar()">Crear cuenta</button></p>
+        <p class="login-register" id="authModeHint">Accede para guardar tu perfil, tus looks y tu avatar.</p>
     </div>
 </div>
 <footer><p>© 2026 FitAI Style · Consultor de imagen con IA · <a href="legal.html" style="color:inherit;text-decoration:underline;">Términos y Privacidad</a></p></footer>
