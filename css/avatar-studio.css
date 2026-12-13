@@ -1322,3 +1322,26 @@ body.avatar-studio .photo-status.is-error{color:#a52d36!important}
 @media(max-width:860px){
   body.avatar-studio .upload{min-height:210px}
 }
+
+
+/* Identidad visual depurada: wordmark tipográfico, sin bloque con letra F. */
+body.avatar-studio .logo.fitai-wordmark{
+  display:flex!important;align-items:baseline;gap:7px;
+  color:#102a43!important;font-family:Outfit, sans-serif;
+  font-size:23px!important;font-weight:800;letter-spacing:-1.1px;
+}
+body.avatar-studio .logo.fitai-wordmark small{
+  color:#527086;font-size:9px;font-weight:800;letter-spacing:2px;
+}
+body.avatar-studio .logo.fitai-wordmark .logo-mark{display:none!important}
+body.avatar-studio .recommendations,
+body.avatar-studio .recommendation-grid,
+body.avatar-studio .recommendations-head{display:none!important}
+body.avatar-studio .clothing-option img,
+body.avatar-studio .clothing-image,
+body.avatar-studio .fitai-bag-item img,
+body.avatar-studio .clothing-preview img{display:none!important}
+body.avatar-studio .clothing-option{background:#f6f9fb!important}
+body.avatar-studio .clothing-option::before,
+body.avatar-studio .clothing-option::after{content:none!important}
+body.avatar-studio .stage-frame{background:linear-gradient(145deg,#f5f8fb,#e9f0f5)!important}
