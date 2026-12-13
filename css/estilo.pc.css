@@ -1339,3 +1339,16 @@ footer{border-top:1px solid var(--line);background:rgba(255,255,255,.38)}
   .features .feature { border: 1px solid rgba(21,21,21,.07); background: rgba(255,255,255,.82); }
   footer { margin-top: 40px; }
 }
+
+
+/* Wordmark FitAI: identidad limpia, sin la F dentro del recuadro azul. */
+.logo.fitai-wordmark{display:inline-flex;align-items:baseline;gap:7px;color:#102a43!important;font-family:Outfit,"DM Sans",sans-serif;font-size:29px;font-weight:850;letter-spacing:-1.2px;text-decoration:none}
+.logo.fitai-wordmark small{font-size:9px;font-weight:800;letter-spacing:2px;color:#527086}
+.logo.fitai-wordmark .logo-mark{display:none!important}
+.hero-visual-clean{display:flex;align-items:center;justify-content:center;min-height:360px}
+.hero-clean-panel{width:min(100%,430px);padding:42px;border:1px solid #dce6ed;border-radius:26px;background:linear-gradient(145deg,#fff,#f0f6fa);box-shadow:0 24px 70px rgba(16,42,67,.09);color:#102a43}
+.hero-clean-kicker{display:block;color:#1674a9;font-size:10px;font-weight:850;letter-spacing:3px}
+.hero-clean-panel>strong{display:block;margin:24px 0 14px;font-size:clamp(38px,5vw,58px);line-height:1.02;letter-spacing:-2px}
+.hero-clean-panel p{max-width:300px;color:#425b70;font-size:15px;line-height:1.7}
+.hero-clean-line{height:1px;margin:30px 0 16px;background:#cfdae3}
+.hero-clean-foot{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#526b80}
