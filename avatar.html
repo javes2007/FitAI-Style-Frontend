@@ -16,7 +16,8 @@
   </script>
 </head>
 <body class="avatar-studio">
-  <header class="header">
+<div class="showroom-announcement">FITAI STYLE · DESCUBRE TU PRÓXIMO LOOK <span>—</span> PRUEBA, COMBINA Y ENCUENTRA TU ESTILO</div>
+  <header class="header showroom-header">
     <a class="logo fitai-wordmark" href="index.html" aria-label="FitAI Style"><span>FitAI</span><small>STYLE</small></a>
     <nav aria-label="Navegación principal">
       <a href="index.html">Inicio</a>
@@ -26,7 +27,7 @@
       <a href="precios.html">Precios</a>
       <a href="contactos.html">Contacto</a>
     </nav>
-    <button class="fitai-bag-trigger" id="fitaiBagOpen" type="button" aria-label="Abrir bolsa de compras" aria-controls="fitaiBagDrawer" aria-expanded="false"><span class="bag-icon" aria-hidden="true">▱</span><span class="bag-label">MI BOLSA</span><span class="bag-count" id="fitaiBagCount">0</span></button>
+    <button class="fitai-bag-trigger" id="fitaiBagOpen" type="button" aria-label="Abrir bolsa de compras" aria-controls="fitaiBagDrawer" aria-expanded="false"><span class="bag-icon" aria-hidden="true">▱</span><span class="bag-label">BAG</span><span class="bag-count" id="fitaiBagCount">0</span></button>
     <span class="btn-login auth-user-display" data-auth-user hidden aria-live="polite"></span>
   </header>
 
@@ -41,6 +42,7 @@
           <button type="button" onclick="cambiarCategoriaShowroom('accessories')">ACCESORIOS</button>
         </div>
         <div id="scene"></div>
+        <div class="showroom-product-rail" id="showroomProductRail" aria-label="Prendas disponibles"><span class="showroom-rail-empty">Cargando colección…</span></div>
         <div class="stage-label">
           <span>AVATAR IA</span>
           <strong>Tu versión digital</strong>
@@ -53,6 +55,49 @@
           <button type="button" onclick="zoomAvatar(1.38)" aria-label="Alejar">−</button>
           <button type="button" onclick="resetAvatarView()" aria-label="Restablecer vista">⛶</button>
         </div>
+        <article class="detail-card" id="selectedClothingCard" aria-label="Prenda seleccionada">
+          <div class="detail-card-head">
+            <div>
+              <span>VESTIDOR FITAI</span>
+              <strong>PRENDA SELECCIONADA</strong>
+            </div>
+            <span class="verified" id="clothingOwnershipBadge" title="Estado de la prenda">✓</span>
+          </div>
+
+          <div class="clothing-preview" id="clothingPreview" aria-label="Vista previa de la prenda">
+            <div class="clothing-empty" id="clothingEmpty">Selecciona una categoría del vestuario.</div>
+          </div>
+
+          <div class="clothing-options" id="clothingOptions" aria-label="Prendas disponibles en esta categoría"></div>
+
+          <div class="clothing-info">
+            <div class="clothing-title-row">
+              <div>
+                <span class="product-kicker" id="clothingCategoryLabel">VESTUARIO</span>
+                <h3 id="clothingName">Sin prenda seleccionada</h3>
+              </div>
+              <strong class="product-price" id="clothingPrice"></strong>
+            </div>
+
+            <p class="product-copy" id="clothingDescription">Elige una prenda para ver sus opciones.</p>
+
+            <div class="product-option" id="clothingSizeRow">
+              <span>Talla</span>
+              <div class="size-options" id="clothingSizes"></div>
+            </div>
+
+            <div class="product-option color-option" id="clothingColorRow">
+              <span>Color</span>
+              <div class="color-swatches" id="clothingColors"></div>
+            </div>
+
+            <button type="button" class="buy-button" id="buyLookButton" hidden>
+              <span>COMPRAR</span>
+              <span>→</span>
+            </button>
+            <small class="buy-note" id="buyNote" hidden>Compra segura · Envío disponible</small>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -203,49 +248,7 @@
         </div>
         </div>
 
-        <article class="detail-card" id="selectedClothingCard" aria-label="Prenda seleccionada">
-          <div class="detail-card-head">
-            <div>
-              <span>VESTIDOR FITAI</span>
-              <strong>PRENDA SELECCIONADA</strong>
-            </div>
-            <span class="verified" id="clothingOwnershipBadge" title="Estado de la prenda">✓</span>
-          </div>
 
-          <div class="clothing-preview" id="clothingPreview" aria-label="Vista previa de la prenda">
-            <div class="clothing-empty" id="clothingEmpty">Selecciona una categoría del vestuario.</div>
-          </div>
-
-          <div class="clothing-options" id="clothingOptions" aria-label="Prendas disponibles en esta categoría"></div>
-
-          <div class="clothing-info">
-            <div class="clothing-title-row">
-              <div>
-                <span class="product-kicker" id="clothingCategoryLabel">VESTUARIO</span>
-                <h3 id="clothingName">Sin prenda seleccionada</h3>
-              </div>
-              <strong class="product-price" id="clothingPrice"></strong>
-            </div>
-
-            <p class="product-copy" id="clothingDescription">Elige una prenda para ver sus opciones.</p>
-
-            <div class="product-option" id="clothingSizeRow">
-              <span>Talla</span>
-              <div class="size-options" id="clothingSizes"></div>
-            </div>
-
-            <div class="product-option color-option" id="clothingColorRow">
-              <span>Color</span>
-              <div class="color-swatches" id="clothingColors"></div>
-            </div>
-
-            <button type="button" class="buy-button" id="buyLookButton" hidden>
-              <span>COMPRAR</span>
-              <span>→</span>
-            </button>
-            <small class="buy-note" id="buyNote" hidden>Compra segura · Envío disponible</small>
-          </div>
-        </article>
       </div>
 
    </section>
@@ -298,7 +301,7 @@
     let misPrendas = [];
     let prendasActuales = [];
     let prendaSeleccionada = null;
-    let categoriaActual = null;
+    let categoriaActual = "tops";
 
     function escaparHTMLAvatar(value) {
       return String(value ?? "").replace(/[&<>'"]/g, ch => ({
@@ -478,6 +481,23 @@
                 '</button>';
             }).join("")
           : '<div class="clothing-options-empty">No hay prendas en esta categoría.</div>';
+      }
+
+      const showroomRail = document.getElementById("showroomProductRail");
+      if (showroomRail && options) {
+        showroomRail.innerHTML = "";
+        if (prendasActuales.length) {
+          [...options.querySelectorAll(".clothing-option")].forEach(option => {
+            const card = option.cloneNode(true);
+            card.addEventListener("click", () => {
+              const index = Number(card.dataset.clothingIndex);
+              if (Number.isInteger(index) && prendasActuales[index]) renderPrendaSeleccionada(prendasActuales[index]);
+            });
+            showroomRail.appendChild(card);
+          });
+        } else {
+          showroomRail.innerHTML = '<span class="showroom-rail-empty">No hay prendas en esta colección todavía.</span>';
+        }
       }
 
       if (!prenda) {
