@@ -1,0 +1,173 @@
+/* FitAI Style — showroom interactivo inspirado en la referencia VARDE */
+body.avatar-studio{
+  --fit-bg:#eef3f7;
+  --fit-panel:#f8fafc;
+  --fit-card:#fff;
+  --fit-line:#d6e0e8;
+  --fit-blue:#2787c7;
+  --fit-blue-dark:#102a43;
+  --fit-blue-soft:#e6f3fb;
+  --fit-text:#102a43;
+  --fit-muted:#62778a;
+  background:#eef3f7;
+  color:#102a43;
+}
+body.avatar-studio .header{
+  min-height:66px;height:auto;padding:10px clamp(14px,3vw,38px);
+  gap:clamp(10px,2vw,26px);background:#fff;border-bottom:1px solid #dbe4ec;
+  box-shadow:0 5px 24px rgba(16,42,67,.045);
+}
+body.avatar-studio .logo{font:800 17px/1 'Outfit',sans-serif;letter-spacing:-.04em;color:#102a43}
+body.avatar-studio .logo-mark{width:34px;height:34px;border-radius:10px;background:#102a43;color:#fff}
+body.avatar-studio .header nav{gap:clamp(10px,1.8vw,24px)}
+body.avatar-studio .header nav a{font-size:11px;color:#5f7283;transition:color .2s ease}
+body.avatar-studio .header nav a:hover,body.avatar-studio .header nav a.activo{color:#1678b7}
+body.avatar-studio .btn-login{border-radius:10px;background:#102a43;color:#fff;border-color:#102a43;padding:10px 15px}
+body.avatar-studio .fitai-bag-trigger{
+  display:flex;align-items:center;gap:8px;min-height:38px;padding:0 11px;
+  border:1px solid #d7e2eb;border-radius:10px;background:#f7fafc;color:#102a43;
+  font-size:9px;font-weight:900;letter-spacing:.08em;cursor:pointer;white-space:nowrap;
+}
+body.avatar-studio .fitai-bag-trigger:hover{border-color:#2787c7;background:#edf7fc}
+body.avatar-studio .bag-icon{font-size:18px;line-height:1}
+body.avatar-studio .bag-count{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#2787c7;color:#fff;font-size:10px}
+body.avatar-studio .avatar-layout{
+  height:calc(100dvh - 66px);grid-template-columns:minmax(0,46%) minmax(0,54%);
+  background:#f5f8fb;
+}
+body.avatar-studio .stage{
+  padding:clamp(12px,2vw,24px);background:#102a43;
+}
+body.avatar-studio .stage-frame{
+  border:1px solid rgba(129,207,239,.26);border-radius:20px;
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(39,135,199,.28),transparent 34%),
+    radial-gradient(ellipse at 50% 90%,rgba(27,185,190,.16),transparent 42%),
+    linear-gradient(160deg,#173d5a 0%,#102a43 58%,#0b1e31 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 24px 60px rgba(6,20,34,.25);
+}
+body.avatar-studio .stage-frame::before{inset:12px;border-color:rgba(153,220,244,.17)}
+body.avatar-studio .stage-glow{
+  width:min(74%,430px);height:120px;
+  background:radial-gradient(ellipse,rgba(45,180,207,.44),transparent 70%);
+  filter:blur(8px);
+}
+body.avatar-studio .stage-label span{color:#8edcf2;letter-spacing:.22em}
+body.avatar-studio .stage-label strong{color:#fff;font-size:19px}
+body.avatar-studio #avatarRuntimeStatus{
+  background:rgba(9,29,47,.76);border-color:rgba(143,215,238,.22);
+  color:#c7edf8;backdrop-filter:blur(12px);
+}
+body.avatar-studio .view-tools{
+  bottom:20px;padding:6px;border:1px solid rgba(171,224,241,.22);
+  background:rgba(8,29,47,.78);box-shadow:0 10px 28px rgba(0,0,0,.2);
+}
+body.avatar-studio .view-tools button{color:#d5eaf3}
+body.avatar-studio .view-tools button:hover{background:#1b5678;color:#fff}
+body.avatar-studio .controls{
+  padding:clamp(16px,2vw,28px);background:#f8fafc;border-left:1px solid #dce5ed;
+  scrollbar-color:#b8cad8 transparent;
+}
+body.avatar-studio .panel-heading{align-items:center;padding-bottom:17px;border-color:#e1e8ef}
+body.avatar-studio .eyebrow{color:#2787c7;font-size:9px;letter-spacing:.18em}
+body.avatar-studio .panel-heading h2{font-size:24px;color:#102a43;letter-spacing:-.035em}
+body.avatar-studio .workspace{grid-template-columns:minmax(138px, .38fr) minmax(0,1fr);gap:13px}
+body.avatar-studio .control-rails{width:auto;gap:10px}
+body.avatar-studio .category-rail,body.avatar-studio .wardrobe-rail,
+body.avatar-studio .detail-card{
+  border-color:#dce5ed;border-radius:14px;background:#fff;
+  box-shadow:0 10px 28px rgba(16,42,67,.055);
+}
+body.avatar-studio .category-rail,body.avatar-studio .wardrobe-rail{width:auto;padding:8px}
+body.avatar-studio .edit-toggle,body.avatar-studio .wardrobe-toggle{color:#24435d}
+body.avatar-studio .edit-toggle:hover,body.avatar-studio .wardrobe-toggle:hover{background:#edf7fc;color:#126fa8}
+body.avatar-studio .accordion-trigger{color:#526a7d}
+body.avatar-studio .accordion.open .accordion-icon{background:#e5f3fb;border-color:#c9e4f3;color:#126fa8}
+body.avatar-studio .accordion.open .accordion-trigger{color:#126fa8}
+body.avatar-studio .wardrobe-category{border-color:#edf1f5;background:#f8fafc;color:#29475f}
+body.avatar-studio .wardrobe-category:hover,body.avatar-studio .wardrobe-category.selected{border-color:#a9d4eb;background:#eaf6fc;color:#126fa8}
+body.avatar-studio .wardrobe-category small{color:#71879a}
+body.avatar-studio .detail-card{overflow:hidden}
+body.avatar-studio .detail-card-head strong{color:#102a43;font-size:14px}
+body.avatar-studio .clothing-preview{
+  min-height:180px;height:clamp(155px,22vh,220px);border-color:#dce8ef;border-radius:11px;
+  background:radial-gradient(circle at 50% 15%,#fff,transparent 42%),linear-gradient(145deg,#f0f6fa,#dceaf2);
+}
+body.avatar-studio .clothing-title-row h3{color:#102a43;font-size:17px}
+body.avatar-studio .product-price{color:#126fa8;font-size:15px}
+body.avatar-studio .product-copy{color:#5f7486;font-size:10px;line-height:1.6}
+body.avatar-studio .product-option>span{color:#405d74;font-size:9px}
+body.avatar-studio .size-option{width:30px;height:27px;border-radius:7px}
+body.avatar-studio .size-option.active,body.avatar-studio .size-option:hover{border-color:#2787c7;background:#e6f3fb;color:#102a43}
+body.avatar-studio .buy-button{height:43px;border-radius:9px;background:#102a43;font-size:10px}
+body.avatar-studio .buy-button:hover{background:#176b9e}
+body.avatar-studio .recommendations{margin-top:18px}
+body.avatar-studio .recommendations-head{margin-bottom:10px}
+body.avatar-studio .recommendations-head strong{color:#102a43;font-size:10px;letter-spacing:.12em}
+body.avatar-studio .recommendations-head span{color:#2787c7;font-size:9px;font-weight:800}
+body.avatar-studio .recommendation-grid{gap:9px}
+body.avatar-studio .recommendation-grid button{min-height:100px;border:1px solid #dce5ed;border-radius:12px;box-shadow:0 7px 18px rgba(16,42,67,.04)}
+body.avatar-studio .recommendation-grid button:hover{border-color:#8bc5e5;transform:translateY(-2px)}
+body.avatar-studio :is(button,a,input,select):focus-visible{outline:3px solid rgba(39,135,199,.45);outline-offset:3px}
+body.avatar-studio.fitai-bag-lock{overflow:hidden}
+body.avatar-studio .fitai-bag-overlay{
+  position:fixed;inset:0;z-index:100;background:rgba(5,20,34,.48);
+  backdrop-filter:blur(3px);opacity:0;animation:fitaiOverlayIn .2s ease forwards;
+}
+body.avatar-studio .fitai-bag-drawer{
+  position:fixed;z-index:101;top:0;right:0;width:min(430px,100vw);height:100dvh;
+  display:flex;flex-direction:column;padding:clamp(20px,4vw,30px);
+  background:#fff;box-shadow:-22px 0 60px rgba(5,20,34,.2);
+  transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.75,.25,1);
+}
+body.avatar-studio .fitai-bag-drawer.is-open{transform:translateX(0)}
+body.avatar-studio .fitai-bag-head{display:flex;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid #e4ebf0}
+body.avatar-studio .bag-eyebrow{font-size:9px;font-weight:900;letter-spacing:.16em;color:#2787c7}
+body.avatar-studio .fitai-bag-head h2{margin:7px 0 4px;font:800 30px/1 'Outfit',sans-serif;color:#102a43}
+body.avatar-studio .fitai-bag-head p{margin:0;color:#667b8d;font-size:12px}
+body.avatar-studio .fitai-bag-close{width:38px;height:38px;border:1px solid #dce5ed;border-radius:10px;background:#f8fafc;color:#102a43;font-size:25px;cursor:pointer}
+body.avatar-studio .fitai-bag-items{flex:1;overflow:auto;padding:18px 0}
+body.avatar-studio .fitai-bag-empty{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#61788b}
+body.avatar-studio .fitai-bag-empty>span{width:58px;height:58px;display:grid;place-items:center;margin-bottom:14px;border-radius:18px;background:#eaf6fc;color:#2787c7;font-size:28px}
+body.avatar-studio .fitai-bag-empty strong{color:#102a43;font:700 17px 'Outfit',sans-serif}
+body.avatar-studio .fitai-bag-empty p{max-width:250px;font-size:12px;line-height:1.6}
+body.avatar-studio .fitai-bag-item{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid #edf1f4}
+body.avatar-studio .fitai-bag-item img,body.avatar-studio .bag-item-placeholder{width:66px;height:78px;flex:0 0 66px;object-fit:cover;border-radius:9px;background:#edf3f7}
+body.avatar-studio .bag-item-placeholder{display:grid;place-items:center;color:#6b879a;font-size:10px;font-weight:900;letter-spacing:.1em}
+body.avatar-studio .fitai-bag-item>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+body.avatar-studio .fitai-bag-item strong{color:#102a43;font-size:13px}
+body.avatar-studio .fitai-bag-item small{color:#6c8090;font-size:10px}
+body.avatar-studio .fitai-bag-item b{color:#126fa8;font-size:12px}
+body.avatar-studio .fitai-bag-foot{padding-top:15px;border-top:1px solid #e4ebf0}
+body.avatar-studio .bag-total-row{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px;color:#5f7486;font-size:11px}
+body.avatar-studio .bag-total-row strong{color:#102a43}
+body.avatar-studio .bag-continue{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border:0;border-radius:10px;background:#102a43;color:#fff;font-size:10px;font-weight:900;letter-spacing:.1em;cursor:pointer}
+body.avatar-studio .bag-continue:hover{background:#176b9e}
+body.avatar-studio .fitai-bag-foot>small{display:block;margin-top:10px;text-align:center;color:#7c8c99;font-size:9px}
+@keyframes fitaiOverlayIn{to{opacity:1}}
+@media(max-width:860px){
+  body.avatar-studio .header{flex-wrap:wrap;min-height:unset}
+  body.avatar-studio .header nav{order:3;width:100%;justify-content:center;overflow-x:auto;padding:5px 0}
+  body.avatar-studio .avatar-layout{height:auto;min-height:calc(100dvh - 100px)}
+  body.avatar-studio .stage{min-height:58dvh;padding:12px}
+  body.avatar-studio .stage-frame{min-height:56dvh}
+  body.avatar-studio .controls{padding:18px 14px 28px}
+  body.avatar-studio .workspace{grid-template-columns:minmax(0,1fr);gap:12px}
+  body.avatar-studio .control-rails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.avatar-studio .detail-card{grid-column:1;grid-row:auto}
+}
+@media(max-width:520px){
+  body.avatar-studio .header{gap:8px;padding:9px 12px}
+  body.avatar-studio .header nav{justify-content:flex-start;gap:17px}
+  body.avatar-studio .fitai-bag-trigger{margin-left:auto;min-height:36px;padding:0 9px}
+  body.avatar-studio .bag-label{display:none}
+  body.avatar-studio .stage{min-height:54dvh;padding:8px}
+  body.avatar-studio .stage-frame{min-height:52dvh;border-radius:14px}
+  body.avatar-studio .controls{padding:15px 10px 24px}
+  body.avatar-studio .control-rails{gap:7px}
+  body.avatar-studio .recommendation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  body.avatar-studio .fitai-bag-drawer{transition:none}
+  body.avatar-studio .fitai-bag-overlay{animation:none;opacity:1}
+}
