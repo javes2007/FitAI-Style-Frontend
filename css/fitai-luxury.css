@@ -270,3 +270,14 @@ body.avatar-studio .fitai-bag-foot{background:#faf6f0}
  body.avatar-studio .fitai-bag-drawer{top:auto;bottom:0;left:0;right:0;width:100%;height:min(82svh,700px);border-radius:22px 22px 0 0;transform:translateY(105%)}
  body.avatar-studio .fitai-bag-drawer.is-open{transform:translateY(0)}
 }
+
+body.avatar-studio .showroom-product-rail .clothing-option:nth-child(odd){transform:translateY(5px) rotate(-1deg)}
+body.avatar-studio .showroom-product-rail .clothing-option:nth-child(even){transform:translateY(-3px) rotate(1deg)}
+body.avatar-studio .showroom-product-rail .clothing-option.selected{transform:translateY(-7px) scale(1.025)}
+body.avatar-studio .showroom-product-rail .clothing-option:hover{transform:translateY(-8px) rotate(0) scale(1.025)}
+body.avatar-studio .fitai-shipping-progress{margin:0 22px 16px;padding:15px 16px;border-radius:13px;background:#f0e5da}
+body.avatar-studio .fitai-shipping-progress>span{display:block;color:#36291f;font:500 15px Georgia,serif}
+body.avatar-studio .fitai-shipping-progress>div{height:4px;margin:10px 0 7px;border-radius:9px;background:#dfd0c2;overflow:hidden}
+body.avatar-studio .fitai-shipping-progress i{display:block;width:100%;height:100%;background:#8f5a41}
+body.avatar-studio .fitai-shipping-progress small{color:#78685c;font-size:10px}
+@media(max-width:560px){body.avatar-studio .fitai-shipping-progress{margin:0 14px 12px}}
