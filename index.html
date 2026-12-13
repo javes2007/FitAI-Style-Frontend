@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/javes.css">
   <link rel="stylesheet" href="css/inicio-refinado.css">
   <link rel="stylesheet" href="css/paleta-azul.css?v=20261213c">
+  <link rel="stylesheet" href="css/fitai-luxury.css?v=20261213d">
   <script type="importmap">
     {
       "imports": {
@@ -48,8 +49,7 @@
     <div class="section-heading center-heading"><span class="eyebrow">01 · Consultor de imagen</span><h2>Descubre tu paleta de piel, en una foto</h2><p>Sube una foto de tu rostro y recibe una paleta de colores basada en tu tono y subtono de piel.</p></div>
     <div class="consultor-grid">
       <form class="consultor-form" id="consultorForm" onsubmit="event.preventDefault(); consultarImagenIA();">
-        <div class="upload-drop" id="consultorDrop"><input id="consultorArchivo" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Selecciona una foto de tu rostro" title="Selecciona una foto de tu rostro"><div class="upload-icon">↑</div><strong>Sube una foto de tu rostro</strong><span>Buena luz, sin filtros · JPG, PNG o WEBP · máximo 16 MB</span><button type="button" onclick="document.getElementById('consultorArchivo').click()">Elegir foto</button></div>
-        <div id="consultorPreview" class="consultor-preview" hidden><img id="consultorPreviewImg" alt="Vista previa de la foto seleccionada"><button type="button" onclick="limpiarConsultor()">Cambiar foto</button></div>
+        <div class="upload-drop" id="consultorDrop"><input id="consultorArchivo" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Selecciona una foto de tu rostro" title="Selecciona una foto de tu rostro"><div class="upload-icon">↑</div><strong>Sube una foto de tu rostro</strong><span>Buena luz, sin filtros · JPG, PNG o WEBP · máximo 16 MB</span><button type="button" onclick="document.getElementById('consultorArchivo').click()">Elegir foto</button><div id="consultorPreview" class="consultor-preview" hidden><img id="consultorPreviewImg" alt="Vista previa de la foto seleccionada"><button type="button" onclick="limpiarConsultor()">Cambiar foto</button></div></div>
         <div class="colorimetria-info"><span aria-hidden="true">◉</span><div><strong>Análisis de colorimetría personal</strong><p>La IA se enfocará en el tono y subtono visible de tu piel para crear una paleta con muestras de color y códigos HEX. No analizará tu ropa ni tus accesorios.</p></div></div>
         <button class="ai-primary-btn" type="submit" id="consultorBtn"><span>Descubrir mi paleta de piel</span><span>✦</span></button>
         <p class="privacy-note">🔒 La foto se procesa al solicitar el análisis de colorimetría.</p>
